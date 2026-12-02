@@ -17,3 +17,27 @@ export async function buscarImagens(ordem = "DESC") {
 
     return resultado.rows;
 }
+
+//criar
+export async function criarImagem(imagemUrl, publicId) {
+    const resultado = await pool.query(
+        `INSERT INTO galeria (imagem_url, public_id)
+         VALUES ($1, $2)
+         RETURNING *`,
+        [imagemUrl, publicId]
+    );
+
+    return resultado.rows[0];
+}
+
+//excluir
+export async function excluirImagem(id) {
+    const resultado = await pool.query(
+        `DELETE FROM galeria
+         WHERE id = $1
+         RETURNING *`,
+        [id]
+    );
+
+    return resultado.rows[0];
+}

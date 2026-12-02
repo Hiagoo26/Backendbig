@@ -46,18 +46,6 @@ export async function listarConcluidos() {
     return resultado.rows;
 }
 
-
-//busca id
-export async function buscarAgendamento(id) {
-    const resultado = await pool.query(
-        `SELECT * FROM agendamentos
-         WHERE id = $1`,
-        [id]
-    );
-
-    return resultado.rows[0];
-}
-
 //atualiza
 export async function atualizarAgendamento(nome, numero, tatuadorId, data, horario, status, id) {
     const resultado = await pool.query(

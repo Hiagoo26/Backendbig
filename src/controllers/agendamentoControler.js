@@ -1,4 +1,4 @@
-import { criarAgendamento, listarAgendamentos, listarConcluidos, buscarAgendamento, atualizarAgendamento, excluirAgendamento,  concluirAgendamento } from "../models/agendamento.js";
+import { criarAgendamento, listarAgendamentos, listarConcluidos, atualizarAgendamento, excluirAgendamento,  concluirAgendamento } from "../models/agendamento.js";
 
 //Criar
 export async function cadastrarAgendamento(req, res) {
@@ -86,30 +86,6 @@ export async function listarAgendamentosConcluidos(req, res) {
 
     } catch (error) {
         console.error("Erro ao listar concluídos:", error);
-
-        return res.status(500).json({
-            mensagem: "Erro no servidor."
-        });
-    }
-}
-
-//Busca ID
-export async function buscarAgendamentoPorId(req, res) {
-    try {
-        const { id } = req.params;
-
-        const agendamento = await buscarAgendamento(id);
-
-        if (!agendamento) {
-            return res.status(404).json({
-                mensagem: "Agendamento não encontrado."
-            });
-        }
-
-        return res.status(200).json(agendamento);
-
-    } catch (error) {
-        console.error("Erro ao buscar agendamento:", error);
 
         return res.status(500).json({
             mensagem: "Erro no servidor."

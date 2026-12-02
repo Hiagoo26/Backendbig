@@ -19,3 +19,16 @@ export async function buscarAvaliacoes(ordernarPor = "data", ordem = "DESC") {
 
     return resultado.rows;
 }
+
+//criar
+export async function criarAvaliacao(nome, nota, texto) {
+    const resultado = await pool.query(
+        `INSERT INTO avaliacoes
+        (nome_cliente, nota, texto)
+        VALUES ($1, $2, $3)
+        RETURNING *`,
+        [nome, nota, texto]
+    );
+
+    return resultado.rows[0];
+}
