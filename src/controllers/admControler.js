@@ -15,7 +15,7 @@ export async function login(req, res) {
 
         const adm = await buscarEmail(email);
 
-        if(!adm) {
+        if(!adm || !adm.ativo) {
             return res.status(401).json({
                 mensagem: "E-mail ou senha incorretos."
             });

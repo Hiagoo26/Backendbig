@@ -5,14 +5,14 @@ import { listarImagensAleatorias, listarImagens, cadastrarImagem, removerImagem 
 
 const router = Router();
 
-//get (públicas)
+//get
 router.get("/aleatorias", listarImagensAleatorias);
 router.get("/", listarImagens);
 
-//post (adm)
-router.post("/", verificarToken, cadastrarImagem);
+//post
+router.post("/", verificarToken, receberImagem, cadastrarImagem);
 
-//delete (adm)
+//delete
 router.delete("/:id", verificarToken, removerImagem);
 
 export default router;
