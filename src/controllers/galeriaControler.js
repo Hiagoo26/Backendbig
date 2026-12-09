@@ -2,6 +2,8 @@ import sharp from "sharp";
 import cloudinary from "../config/cloudinary.js";
 import { buscarImagensAleatorias, buscarImagens, criarImagem, excluirImagem } from "../models/galeria.js";
 
+sharp.concurrency(1);
+sharp.cache({ memory: 50, files: 0, items: 20 });
 
 function enviarParaCloudinary(buffer) {
     return new Promise((resolve, reject) => {
@@ -57,7 +59,9 @@ export async function cadastrarImagem(req, res) {
             });
         }
 
-        const bufferOtimizado = await sharp(req.file.buffer)
+        const bufferOtimizado = await sharp(req.file.buffer, {
+            limitInputPixels: 50_000_000
+        })
             .rotate()
             .resize({
                 width: 1600,
