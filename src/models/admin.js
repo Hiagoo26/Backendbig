@@ -4,7 +4,7 @@ import pool from "../config/database.js";
 //procura email no banco
 export async function buscarEmail(email) {
     const resultado = await pool.query(
-        "SELECT id, nome, email, senha_hash FROM adm WHERE email = $1", [email]
+        "SELECT id, nome, email, senha_hash, ativo FROM adm WHERE email = $1", [email]
     );
 
     return resultado.rows[0];
