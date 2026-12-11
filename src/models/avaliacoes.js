@@ -2,7 +2,7 @@ import pool from "../config/database.js";
 
 export async function buscarAvaliacoesAleatorias() {
     const resultado = await pool.query(
-        "SELECT * FROM avaliacoes ORDER BY RANDOM() LIMIT 3"
+        "SELECT * FROM avaliacoes WHERE nota >= 4 ORDER BY RANDOM() LIMIT 3"
     );
 
     return resultado.rows;
