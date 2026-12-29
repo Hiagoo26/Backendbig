@@ -75,3 +75,16 @@ export async function excluirAgendamento(id) {
 
     return resultado.rows[0];
 }
+
+//reabre agendamento
+export async function reabrirAgendamento(id) {
+    const resultado = await pool.query(
+        `UPDATE agendamentos
+         SET status = DEFAULT
+         WHERE id = $1
+         RETURNING *`,
+        [id]
+    );
+
+    return resultado.rows[0];
+}

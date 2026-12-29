@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { verificarToken } from "../middlewares/verificarToken.js";
-import { cadastrarAgendamento, listarTodosAgendamentos, listarAgendamentosConcluidos, editarAgendamento, removerAgendamento, finalizarAgendamento } from "../controllers/agendamentoControler.js";
+import { cadastrarAgendamento, listarTodosAgendamentos, listarAgendamentosConcluidos, editarAgendamento, removerAgendamento, finalizarAgendamento, desfazerConclusao } from "../controllers/agendamentoControler.js";
 
 
 const router = Router();
@@ -21,5 +21,6 @@ router.delete("/:id", removerAgendamento);
 
 //patch
 router.patch("/:id/concluir", finalizarAgendamento);
+router.patch("/:id/reabrir", desfazerConclusao);
 
 export default router;

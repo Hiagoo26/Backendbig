@@ -1,4 +1,4 @@
-import { criarAgendamento, listarAgendamentos, listarConcluidos, atualizarAgendamento, excluirAgendamento,  concluirAgendamento } from "../models/agendamento.js";
+import { criarAgendamento, listarAgendamentos, listarConcluidos, atualizarAgendamento, excluirAgendamento,  concluirAgendamento, reabrirAgendamento } from "../models/agendamento.js";
 
 //Criar
 export async function cadastrarAgendamento(req, res) {
@@ -155,6 +155,33 @@ export async function removerAgendamento(req, res) {
 
     } catch (error) {
         console.error("Erro ao excluir agendamento:", error);
+
+        return res.status(500).json({
+            mensagem: "Erro no servidor."
+        });
+    }
+}
+
+//Reabrir Agendamento
+export async function desfazerConclusao(req, res) {
+    try {
+        const { id } = req.params;
+
+        const agendamento = await reabrirAgendamento(id);
+
+        if (!agendamento) {
+            return res.status(404).json({
+                mensagem: "Agendamento não encontrado."
+            });
+        }
+
+        return res.status(200).json({
+            mensagem: "Agendamento reaberto com sucesso!",
+            agendamento
+        });
+
+    } catch (error) {
+        console.error("Erro ao reabrir agendamento:", error);
 
         return res.status(500).json({
             mensagem: "Erro no servidor."
